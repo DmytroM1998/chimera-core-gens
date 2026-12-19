@@ -2,7 +2,7 @@
 # Builds the Gens-Rerecording core package, gens.chimeraCore, from the guest build.
 #
 # A package is core.wbx + waterbox.config + default_keybinds.json + file_slots.json + the
-# English text table + the licences, loaded through Chimera's generic adapter.
+# text tables + the licences, loaded through Chimera's generic adapter.
 #
 # Usage: ./build-package.sh [-m <miniBox dir>] [-o <output dir>]
 # The output directory defaults to this repository's build/artifacts.
@@ -36,8 +36,7 @@ rm -rf "$staging"
 mkdir -p "$staging/languages"
 cp "$root/build/meson-guest/core.wbx" "$staging/core.wbx"
 cp "$here/waterbox.config" "$here/default_keybinds.json" "$here/file_slots.json" "$staging/"
-# English only: Chimera shows a key's English text in every language.
-cp "$here/languages/en.json" "$staging/languages/en.json"
+cp "$here"/languages/*.json "$staging/languages/"
 python3 "$mb/source/guest/package-licenses.py" "$root" "$staging"
 
 # the version is the commit, and its date the commit's date (never the build's)

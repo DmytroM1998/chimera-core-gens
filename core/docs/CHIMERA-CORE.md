@@ -2,9 +2,8 @@
 
 `waterbox\cinterface.c` is the guest ABI over the machine. The package is
 declared in `waterbox\waterbox.config`, `file_slots.json`,
-`default_keybinds.json`, `package-licenses.json` and `languages\en.json`.
-The package is in English only. Chimera shows a key's English text in every
-language.
+`default_keybinds.json`, `package-licenses.json` and `languages\*.json`.
+The package includes a translation table for every language Chimera supports.
 
 ## Exports
 
