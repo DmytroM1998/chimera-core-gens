@@ -28,9 +28,9 @@
 
 static char g_load_error[512];
 static int g_inited;
-static int g_render = 1;
+ECL_INVISIBLE static int g_skip_render;
 static int g_team_player;
-static uint32_t g_video[VIDEO_MAX_W * VIDEO_MAX_H];
+ECL_INVISIBLE static uint32_t g_video[VIDEO_MAX_W * VIDEO_MAX_H];
 static int g_width = 320, g_height = 224;
 static GensPcmOutput g_audio;
 
@@ -302,7 +302,7 @@ ECL_EXPORT void FrameAdvance(uint64_t packed)
     gens_machine_view(&view);
     g_width = view.width;
     g_height = view.visible_lines;
-    if (g_render)
+    if (!g_skip_render)
         for (y = 0; y < g_height; ++y)
         {
             const uint32_t *source = view.screen32 + (size_t)y * 336u + 8u;
@@ -319,7 +319,7 @@ ECL_EXPORT void FrameAdvance(uint64_t packed)
 
 /* Turbo skips the copy of the picture. Rendering itself sets VDP status bits, so it still
  * runs and the machine is the same either way. */
-ECL_EXPORT void SetRenderingEnabled(int on) { g_render = on != 0; }
+ECL_EXPORT void SetRenderingEnabled(int on) { g_skip_render = on == 0; }
 ECL_EXPORT uint32_t *GetVideoBgra(void) { return g_video; }
 ECL_EXPORT int GetVideoWidth(void) { return g_width; }
 ECL_EXPORT int GetVideoHeight(void) { return g_height; }
